@@ -4,9 +4,8 @@
  "lang": "fr",
  "description": "Horaire, résultats, classements et prédictions : Tournoi national de hockey féminin Husky féminin Chaudière-Appalaches. Site non officiel.",
  "start_url": "./",
- "scope": "./",
+ "scope": "/",
  "display": "standalone",
- "background_color": "#1a1c21",
  "theme_color": "#1a1c21",
  "icons": [
   {
