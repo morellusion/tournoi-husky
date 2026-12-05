@@ -902,10 +902,10 @@ const dkey=s=>s.slice(0,10);
 const dd=s=>{const[y,m,d]=dkey(s).split('-').map(Number);return{dow:DOWS[LANG][new Date(y,m-1,d).getDay()],md:LANG==='fr'?d+' '+MONS.fr[m-1]:MONS.en[m-1]+' '+d,y}};
 const hm=(h,m)=>LANG==='fr'?(m?h+'h'+String(m).padStart(2,'0'):h+'h'):(((h%12)||12)+':'+String(m).padStart(2,'0')+' '+(h>=12?'PM':'AM'));
 const tm=s=>hm(+s.slice(11,13),+s.slice(14,16));
-/* a game's length in the schedule (its end minus its start): "1 h 15", "50 min" */
-const durS=(a,b)=>{const m=Math.round((Date.parse(b)-Date.parse(a))/6e4);if(!(m>0&&m<=300))return '';const h=Math.floor(m/60),r=m%60;
-  return h?(LANG==='fr'?`${h} h${r?' '+String(r).padStart(2,'0'):''}`:`${h}h${r?' '+r+'m':''}`):`${m} min`};
-const durG=g=>durS(g.start,g.end),durI=g=>{const x=durG(g);return x?` · ${x}`:''};
+/* a game's planned length in the schedule (its end minus its start), always in minutes ("90 min", never "1 h 30",
+   which reads like a time of day) */
+const durS=(a,b)=>{const m=Math.round((Date.parse(b)-Date.parse(a))/6e4);return m>0&&m<=300?`${m} min`:''};
+const durG=g=>durS(g.start,g.end),durI=g=>{const x=durG(g);return x?` · ${LANG==='fr'?'durée':'length'} ${x}`:''};
 const tmShift=(s,min)=>{let x=+s.slice(11,13)*60+ +s.slice(14,16)+min;x=(x+1440)%1440;return hm(Math.floor(x/60),x%60)};
 /* ---------- data helpers ---------- */
 /* a playoff game is told by its placeholders; a pool game can also have a team Spordle has not linked yet (only its name) */
@@ -1696,7 +1696,7 @@ addEventListener('hashchange',()=>route());route();hsTip();
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='740b61001779';
+const BUILD='b14d5378c42d';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;
