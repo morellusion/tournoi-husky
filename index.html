@@ -1488,7 +1488,7 @@ function gameView(n){
    <div class="bvs">${side('away')}<div class="bmid">${mid}<span class="bst">${status}</span></div>${side('home')}</div></div>
    <div class="gbb"><div class="nw">${esc(d0.dow)} ${esc(d0.md)} <span>· ${tm(g.start)}${durI(g)}</span></div>${ar?`<div class="nar"><b>${esc(ar.name)}</b>${esc([ar.rink,ar.city].filter(Boolean).join(' · '))}</div><a class="nmb" href="${mapUrl(ar)}" target="_blank" rel="noopener" title="${esc(t().directions)}" aria-label="${esc(t().directions)} : ${esc(ar.name)}">${IPIN}</a>`:''}
    ${links.length?`<div class="blinks">${links.join('')}</div>`:''}</div></div>
-  ${gamePredHTML(g)}${sc||lv?'':watchHTML(g)}${sheet}${goals}${pens}${lus}${gameStaffHTML(g)}
+  ${gamePredHTML(g)}${lus?'':watchHTML(g)}${sheet}${goals}${pens}${lus}${gameStaffHTML(g)}
   ${h2h.length?`<h2>${t().h2hT}</h2><div class="card"><ul class="gl">${h2h.map(x=>rowHTML(x,true)).join('')}</ul></div>`:''}
   <div style="display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap">${pv?`<a href="${link(pv)}">← ${t().gameWord} ${pv.n}</a>`:'<span></span>'}${nx?`<a href="${link(nx)}">${t().gameWord} ${nx.n} →</a>`:''}</div>`;
 }
@@ -1696,7 +1696,7 @@ addEventListener('hashchange',()=>route());route();hsTip();
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='6bf7d5eb3f59';
+const BUILD='6a94748d7158';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;
